@@ -1,0 +1,30 @@
+services:
+  airflow:
+    build: .
+    container_name: ml_airflow
+    ports:
+      - "8080:8080"
+    environment:
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "False"
+      AIRFLOW__SCHEDULER__DAG_DIR_LIST_INTERVAL: "15"
+      AIRFLOW__WEBSERVER__WORKERS: "2"
+      AIRFLOW__WEBSERVER__SECRET_KEY: "ml_retrain_hw_secret"
+      AIRFLOW__LOGGING__BASE_LOG_FOLDER: /opt/airflow/airflow_logs
+      AIRFLOW_CONN_FS_DEFAULT: "fs://"
+      # Из контейнера хостовая машина доступна по имени host.docker.internal
+      MLFLOW_TRACKING_URI: http://host.docker.internal:5000
+      ROUTER_URL: http://host.docker.internal:8000
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./src:/opt/airflow/src
+      - ./data:/opt/airflow/data
+      - ./models:/opt/airflow/models
+      - ./reports:/opt/airflow/reports
+      - ./logs:/opt/airflow/logs
+      - ./.env:/opt/airflow/.env:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command: ["bash", "-c", "airflow db migrate && airflow users create -u admin -p admin -f Admin -l User -r Admin -e admin@example.com || true; airflow scheduler & airflow webserver"]
+    restart: unless-stopped

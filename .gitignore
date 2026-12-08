@@ -1,0 +1,32 @@
+# Виртуальное окружение
+venv/
+
+# Кэш Python
+__pycache__/
+*.pyc
+
+# MLflow артефакты (большие, восстанавливаются запуском пайплайна)
+mlflow.db
+mlartifacts/
+models/
+catboost_info/
+logs.log
+
+# Runtime-логи (ab_logs.csv, truth.csv, feedback.csv — большие)
+logs/
+airflow/logs/
+airflow/*.db
+airflow/*.cfg
+airflow/*.pid
+airflow/webserver_config.py
+airflow/standalone_admin_password.txt
+
+# Данные (восстанавливаются через src/prepare_data.py)
+data/
+
+# Отчёты (восстанавливаются запуском скриптов)
+reports/
+
+# Служебное
+.vscode/
+.idea/

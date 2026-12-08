@@ -1,0 +1,21 @@
+# AutoML: автоматический подбор и обучение модели
+pycaret==3.3.2
+scikit-learn>=1.4.2,<1.5
+
+# Трекинг экспериментов и Model Registry.
+# ВАЖНО: ветка 2.x, т.к. в MLflow 3.x убрали стадии Staging/Production,
+# а задание требует именно stage transitions.
+# Жёсткий pin: PyCaret 3.3.2 несовместим с MLflow >= 2.17
+# (в MLflow _active_run_stack стал ThreadLocalVariable, PyCaret ждёт list).
+# Ветка 2.x также обязательна: в MLflow 3.x убрали стадии Staging/Production.
+mlflow==2.16.0
+# MLflow 2.x импортирует FallbackAsyncAdaptedQueuePool — он есть только в SQLAlchemy 2.0
+sqlalchemy>=2.0.36,<2.1
+
+# A/B роутер
+flask>=3.0,<4
+waitress>=2.1
+
+# Утилиты
+python-dotenv>=1.0
+requests>=2.31
